@@ -136,13 +136,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 @keyframes storyRingRotate{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 @keyframes _logoSpin{0%{transform:rotate(0deg)}54%{transform:rotate(1080deg)}54.01%{transform:rotate(1080deg)}100%{transform:rotate(1080deg)}}
 .logo-spin{animation:_logoSpin 5.5s ease-in-out infinite;}
-/* ── AYARLAR ── */
-.settings-row{display:flex;align-items:center;gap:14px;padding:15px 20px;cursor:pointer;background:#fff;margin:0 12px 2px;border-radius:16px;}
-.settings-row:active{background:#f8fafc;}
-.settings-lbl{font-size:15px;font-weight:600;color:#1e293b;flex:1;}
-.settings-sub{font-size:12px;color:#94a3b8;}
-.lang-opt{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;background:#fff;margin:0 12px 4px;border-radius:16px;border:2px solid transparent;}
-.lang-opt.active{border-color:#f97316;}
 </style>
 </head>
 <body>
@@ -230,14 +223,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           <span style="display:block;width:20px;height:2px;background:rgba(30,41,59,0.4);border-radius:2px"></span>
           <span style="display:block;width:20px;height:2px;background:rgba(30,41,59,0.4);border-radius:2px"></span>
           <span id="menuBonusBadge" class="bonus-badge" style="display:none">1+</span>
-          <span id="menuUpdateBadge" class="bonus-badge" style="display:none">!</span>
         </button>
       </div>
     </div>
     <div class="topbar-debt-row" style="margin-top:10px">
       <div style="flex:1"></div>
       <div style="text-align:right">
-        <div class="topbar-cari" data-i18n="drawerDebt">cari borc</div>
+        <div class="topbar-cari">cari borc</div>
         <div class="topbar-cari-val green" id="topbarDebt">0.00 ₼</div>
       </div>
     </div>
@@ -247,11 +239,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div class="tabs">
     <button class="tab active" id="tabBtn-prods" onclick="switchTab('prods',this)">
       <div class="tab-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
-      <span data-i18n="tabProds">Məhsullar</span>
+      Məhsullar
     </button>
     <button class="tab" id="tabBtn-melumat" onclick="switchTab('melumat',this)">
       <div class="tab-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="0.5" fill="currentColor"/><circle cx="3" cy="12" r="0.5" fill="currentColor"/><circle cx="3" cy="18" r="0.5" fill="currentColor"/></svg></div>
-      <span data-i18n="tabMel">Məlumatlar</span>
+      Məlumatlar
     </button>
   </div>
 
@@ -259,8 +251,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
     <!-- ── MƏHSULLAR (default) ── -->
     <div class="tab-panel active" id="tab-prods">
-      <div class="section-title" data-i18n="secProds">Stokdakı məhsullar</div>
-      <div id="prodFilterBar" class="filter-bar" style="padding:10px 16px 4px"></div>
+      <div class="section-title">Stokdakı məhsullar</div>
+      <div class="filter-bar" style="padding:10px 16px 4px">
+        <button class="filter-btn" data-f="ekran" onclick="selectProdFilter('ekran')">Ekran</button>
+        <button class="filter-btn" data-f="bat" onclick="selectProdFilter('bat')">Batareya</button>
+        <button class="filter-btn" data-f="cover" onclick="selectProdFilter('cover')">Cover</button>
+        <button class="filter-btn" data-f="flex" onclick="selectProdFilter('flex')">Flex</button>
+        <button class="filter-btn" data-f="diger" onclick="selectProdFilter('diger')">Digər</button>
+      </div>
       <div class="prod-search-wrap">
         <span class="prod-search-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
         <input class="prod-search" id="prodSearch" type="text" placeholder="Məhsul axtar..." oninput="filterProds()">
@@ -282,6 +280,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div style="padding:52px 20px 20px;border-bottom:1px solid #f1f5f9;flex-shrink:0">
     <div id="profAvatarInit" style="width:66px;height:66px;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;margin-bottom:14px">?</div>
     <div id="profName" style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:3px">—</div>
+    <div id="profEmail" style="font-size:13px;color:#64748b">—</div>
   </div>
   <div style="flex:1;overflow-y:auto">
     <div style="padding:6px 0">
@@ -306,37 +305,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div style="padding:6px 0">
       <div class="drawer-row">
         <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-        <div style="flex:1"><div class="drawer-sub" data-i18n="drawerDebt">Cari borc</div><div id="profDebt" style="font-size:15px;font-weight:600;color:#b91c1c">0.00 ₼</div></div>
+        <div style="flex:1"><div class="drawer-sub">Cari borc</div><div id="profDebt" style="font-size:15px;font-weight:600;color:#b91c1c">0.00 ₼</div></div>
       </div>
       <div class="drawer-row" id="profBonusRow" style="display:none">
         <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <div style="flex:1"><div class="drawer-sub" data-i18n="drawerBonus">Bonus balansı</div><div id="profBonus" style="font-size:15px;font-weight:600;color:#d97706">0.00 ₼</div></div>
+        <div style="flex:1"><div class="drawer-sub">Bonus balansı</div><div id="profBonus" style="font-size:15px;font-weight:600;color:#d97706">0.00 ₼</div></div>
       </div>
     </div>
     <div class="drawer-sep"></div>
     <div style="padding:6px 0">
       <div class="drawer-row tap" onclick="openOpsDetail()" style="cursor:pointer">
         <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <div class="drawer-lbl" data-i18n="drawerOps">Əməliyyatlar</div>
+        <div class="drawer-lbl">Əməliyyatlar</div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
       <div class="drawer-row-sep"></div>
       <div class="drawer-row tap" onclick="openBonusDetail()" style="cursor:pointer">
         <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-        <div class="drawer-lbl" data-i18n="drawerBonusMenu">Bonus</div>
+        <div class="drawer-lbl">Bonus</div>
         <span id="drawerBonusBadge" class="bonus-badge-row" style="display:none">1+</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-      <div class="drawer-row-sep"></div>
-      <div class="drawer-row tap" onclick="openSettings()" style="cursor:pointer">
-        <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
-        <div class="drawer-lbl" data-i18n="drawerSettings">Ayarlar</div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
       <div class="drawer-row-sep"></div>
       <div class="drawer-row tap" onclick="doLogout()" style="cursor:pointer">
         <div class="drawer-ico" style="color:#ef4444"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
-        <div class="drawer-lbl" style="color:#ef4444" data-i18n="drawerLogout">Çıxış et</div>
+        <div class="drawer-lbl" style="color:#ef4444">Çıxış et</div>
       </div>
     </div>
   </div>
@@ -346,19 +339,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div id="screenOpsDetail" style="display:none;position:absolute;inset:0;z-index:60;background:#f1f5f9;flex-direction:column;overflow-y:auto;">
   <div style="background:#f1f5f9;padding:16px 20px 12px;flex-shrink:0">
     <div class="prof-back" onclick="closeOpsDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-    <div style="font-size:22px;font-weight:800;color:#1a1a1a" data-i18n="opsTitle">Əməliyyatlar</div>
+    <div style="font-size:22px;font-weight:800;color:#1a1a1a">Əməliyyatlar</div>
   </div>
   <div style="flex:1">
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div><div class="stat-lbl" data-i18n="statsCount">Cəmi satış</div><div class="stat-val" id="scCount">0</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="stat-lbl" data-i18n="statsSell">Satış məbləği</div><div class="stat-val" id="scSell">0.00 ₼</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="stat-lbl" data-i18n="statsPaid">Ödənilən</div><div class="stat-val" id="scPaid">0.00 ₼</div></div></div>
-      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="stat-lbl" data-i18n="statsDebt">Borc qalığı</div><div class="stat-val" id="scDebt">0.00 ₼</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div><div class="stat-lbl">Cəmi satış</div><div class="stat-val" id="scCount">0</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><div class="stat-lbl">Satış məbləği</div><div class="stat-val" id="scSell">0.00 ₼</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="stat-lbl">Ödənilən</div><div class="stat-val" id="scPaid">0.00 ₼</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#f1f5f9"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="stat-lbl">Borc qalığı</div><div class="stat-val" id="scDebt">0.00 ₼</div></div></div>
     </div>
     <div id="opsFilterBar" class="filter-bar">
-      <button class="filter-btn" onclick="setFilter('day',this)" data-i18n="filterDay">Bu gün</button>
-      <button class="filter-btn active" onclick="setFilter('m1',this)" data-i18n="filter1m">Bir ay</button>
-      <button class="filter-btn" onclick="setFilter('m3',this)" data-i18n="filter3m">Üç ay</button>
+      <button class="filter-btn" onclick="setFilter('day',this)">Bu gün</button>
+      <button class="filter-btn active" onclick="setFilter('m1',this)">Bir ay</button>
+      <button class="filter-btn" onclick="setFilter('m3',this)">Üç ay</button>
+      <button class="filter-btn" onclick="setFilter('m6',this)">Altı ay</button>
+      <button class="filter-btn" onclick="setFilter('y1',this)">Bir il</button>
     </div>
     <div class="chart-card">
       <div class="chart-title">Kateqoriya üzrə satış (₼)</div>
@@ -380,7 +375,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div id="screenBonusDetail" style="display:none;position:absolute;inset:0;z-index:60;background:#f1f5f9;flex-direction:column;overflow-y:auto;">
   <div style="background:#f1f5f9;padding:16px 20px 12px;flex-shrink:0">
     <div class="prof-back" onclick="closeBonusDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-    <div style="font-size:22px;font-weight:800;color:#1a1a1a" data-i18n="bonusTitle">Bonus</div>
+    <div style="font-size:22px;font-weight:800;color:#1a1a1a">Bonus</div>
   </div>
   <div style="flex:1">
     <div class="bonus-card" id="bonusCard">
@@ -388,7 +383,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <div class="bonus-val" id="bonusVal">0.00 ₼</div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin:16px 16px 8px">
-      <div style="font-size:16px;font-weight:800;color:#1a1a1a" data-i18n="bonusHist">Tarixçə</div>
+      <div style="font-size:16px;font-weight:800;color:#1a1a1a">Tarixçə</div>
     </div>
     <div id="bonusHistList"><div class="empty">Bonus tarixçəsi yoxdur</div></div>
   </div>
@@ -443,99 +438,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
 </div>
 
-<!-- AYARLAR EKRANI -->
-<div id="screenSettings" style="display:none;position:absolute;inset:0;z-index:70;background:#f1f5f9;flex-direction:column">
-  <div style="background:#f1f5f9;padding:16px 20px 12px;flex-shrink:0">
-    <div class="prof-back" onclick="closeSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-    <div style="font-size:22px;font-weight:800;color:#1a1a1a" data-i18n="settings">Ayarlar</div>
-  </div>
-  <div style="flex:1;overflow-y:auto;padding-top:8px">
-    <div class="settings-row" onclick="openLangScreen()">
-      <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
-      <div style="flex:1"><div class="settings-lbl" data-i18n="settingsLang">Dil</div><div id="settingsLangSub" class="settings-sub">Azərbaycan</div></div>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </div>
-    <div class="settings-row" onclick="openCatsScreen()">
-      <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-      <div style="flex:1"><div class="settings-lbl" data-i18n="settingsCats">Axtarış kateqoriyaları</div><div id="settingsCatsSub" class="settings-sub">0 kateqoriya</div></div>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </div>
-    <div style="height:1px;background:#e2e8f0;margin:12px 0"></div>
-    <div class="settings-row" onclick="openUpdateScreen()">
-      <div class="drawer-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></div>
-      <div style="flex:1"><div class="settings-lbl" data-i18n="settingsUpdate">Yeniləmə</div><div id="settingsUpdateSub" class="settings-sub">v2.4.5</div></div>
-      <span id="settingsUpdateBadge" class="bonus-badge-row" style="display:none">!</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </div>
-  </div>
-</div>
-
-<!-- DİL EKRANI -->
-<div id="screenLang" style="display:none;position:absolute;inset:0;z-index:80;background:#f1f5f9;flex-direction:column">
-  <div style="background:#f1f5f9;padding:16px 20px 12px;flex-shrink:0">
-    <div class="prof-back" onclick="closeLangScreen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-    <div style="font-size:22px;font-weight:800;color:#1a1a1a" data-i18n="langTitle">Tətbiq dili</div>
-  </div>
-  <div style="flex:1;overflow-y:auto;padding-top:16px">
-    <div class="lang-opt" id="langOpt_az" onclick="setLang('az')">
-      <div style="font-size:22px">🇦🇿</div>
-      <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#1e293b">Azərbaycan</div><div style="font-size:12px;color:#94a3b8">AZ</div></div>
-      <span id="langChk_az" style="display:none;color:#f97316"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-    </div>
-    <div class="lang-opt" id="langOpt_en" onclick="setLang('en')">
-      <div style="font-size:22px">🇬🇧</div>
-      <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#1e293b">English</div><div style="font-size:12px;color:#94a3b8">EN</div></div>
-      <span id="langChk_en" style="display:none;color:#f97316"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-    </div>
-    <div class="lang-opt" id="langOpt_ru" onclick="setLang('ru')">
-      <div style="font-size:22px">🇷🇺</div>
-      <div style="flex:1"><div style="font-size:15px;font-weight:700;color:#1e293b">Русский</div><div style="font-size:12px;color:#94a3b8">RU</div></div>
-      <span id="langChk_ru" style="display:none;color:#f97316"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-    </div>
-  </div>
-</div>
-
-<!-- KATEQORİYALAR EKRANI -->
-<div id="screenCats" style="display:none;position:absolute;inset:0;z-index:80;background:#f1f5f9;flex-direction:column">
-  <div style="background:#f1f5f9;padding:16px 20px 12px;display:flex;align-items:flex-end;justify-content:space-between;flex-shrink:0">
-    <div>
-      <div class="prof-back" onclick="closeCatsScreen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-      <div style="font-size:22px;font-weight:800;color:#1a1a1a" data-i18n="catsTitle">Kateqoriyalar</div>
-    </div>
-    <button onclick="openCatEdit(-1)" style="background:#f97316;border:none;border-radius:50%;width:40px;height:40px;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:4px;line-height:1">+</button>
-  </div>
-  <div id="catsList" style="flex:1;overflow-y:auto;padding-top:8px"></div>
-</div>
-
-<!-- KATEQORİYA EDIT SHEET -->
-<div id="catEditBackdrop" onclick="closeCatEdit()" style="display:none;position:fixed;inset:0;background:rgba(15,0,37,0.6);z-index:85;backdrop-filter:blur(2px)"></div>
-<div id="catEditSheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-radius:20px 20px 0 0;z-index:86;padding:20px 20px 32px;max-width:400px;margin:0 auto">
-  <div style="text-align:center;padding-bottom:16px"><div style="width:40px;height:4px;background:#e2e8f0;border-radius:2px;margin:0 auto"></div></div>
-  <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px" data-i18n="catsName">Ad</div>
-  <input id="catEditName" type="text" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;color:#1e293b;font-size:14px;font-family:inherit;outline:none;box-sizing:border-box;margin-bottom:14px" placeholder="Ekran">
-  <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px" data-i18n="catsKeys">Açar sözlər (vergüllə)</div>
-  <input id="catEditKeys" type="text" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;color:#1e293b;font-size:14px;font-family:inherit;outline:none;box-sizing:border-box;margin-bottom:18px" placeholder="LCD, REF LCD">
-  <button onclick="saveCatEdit()" style="width:100%;background:#f97316;color:#fff;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px" data-i18n="catsSave">Yadda saxla</button>
-  <button id="catEditDeleteBtn" onclick="deleteCatEdit()" style="display:none;width:100%;background:#fee2e2;color:#b91c1c;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit" data-i18n="catsDelete">Sil</button>
-</div>
-
-<!-- YENİLƏMƏ EKRANI -->
-<div id="screenUpdateInfo" style="display:none;position:absolute;inset:0;z-index:80;background:#f1f5f9;flex-direction:column">
-  <div style="background:#f1f5f9;padding:16px 20px 12px;flex-shrink:0">
-    <div class="prof-back" onclick="closeUpdateScreen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-    <div style="font-size:22px;font-weight:800;color:#1a1a1a" data-i18n="updateTitle">Yeniləmə</div>
-  </div>
-  <div style="flex:1;overflow-y:auto;padding:20px">
-    <div style="background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px">
-      <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px" data-i18n="updateCurrent">Cari versiya</div>
-      <div style="font-size:22px;font-weight:800;color:#1e293b" id="updateCurrentVer">v2.4.5</div>
-    </div>
-    <div id="updateInfoStatus" style="text-align:center;color:#94a3b8;font-size:14px;margin-bottom:16px"></div>
-    <button onclick="checkUpdateFromSettings()" id="updateCheckBtn" style="width:100%;background:#1a1a1a;color:#fff;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px" data-i18n="updateCheck">Yeniləmə yoxla</button>
-    <button onclick="doUpdate()" id="updateDoBtn" style="display:none;width:100%;background:#6366f1;color:#fff;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit" data-i18n="updateBtn">Yenilə</button>
-  </div>
-</div>
-
 </div><!-- /phone -->
 <script>
 /* ── Config ──────────────────────────────── */
@@ -549,67 +451,7 @@ if (_urlParams.get('sb')&&_urlParams.get('sbk')) {
 }
 let CAN={stock:false,price:false,buyprice:false,group:false,barcode:false,debt:false,purchases:false,payments:false};
 const SB_URL=_rawSbUrl, SB_KEY=_rawSbKey;
-const APP_VERSION='2.4.6';
-
-/* ── i18n ──────────────────────────────────── */
-const _LANGS={
-  az:{tabProds:'Məhsullar',tabMel:'Məlumatlar',srchPh:'Məhsul axtar...',emptyType:'Məhsul adı yazın...',emptyMore:'Daha çox yazın...',secProds:'Stokdakı məhsullar',drawerDebt:'Cari borc',drawerBonus:'Bonus balansı',drawerOps:'Əməliyyatlar',drawerBonusMenu:'Bonus',drawerSettings:'Ayarlar',drawerLogout:'Çıxış et',opsTitle:'Əməliyyatlar',bonusTitle:'Bonus',bonusHist:'Tarixçə',filterDay:'Bu gün',filter1m:'Bir ay',filter3m:'Üç ay',statsCount:'Cəmi satış',statsSell:'Satış məbləği',statsPaid:'Ödənilən',statsDebt:'Borc qalığı',settings:'Ayarlar',settingsLang:'Dil',settingsCats:'Axtarış kateqoriyaları',settingsUpdate:'Yeniləmə',langTitle:'Tətbiq dili',catsTitle:'Kateqoriyalar',catsAdd:'+ Əlavə et',catsEmpty:'Kateqoriya yoxdur. + düyməsinə vurun.',catsName:'Ad',catsKeys:'Açar sözlər (vergüllə)',catsSave:'Yadda saxla',catsDelete:'Sil',updateTitle:'Yeniləmə',updateCurrent:'Cari versiya',updateCheck:'Yeniləmə yoxla',updateAvail:'mövcuddur',updateBtn:'Yenilə',updateNoNew:'Proqram aktualdir',catsOther:'Digər',catsSub:' kateqoriya',langNames:{az:'Azərbaycan',en:'English',ru:'Русский'}},
-  en:{tabProds:'Products',tabMel:'Info',srchPh:'Search product...',emptyType:'Type product name...',emptyMore:'Type more...',secProds:'Products in stock',drawerDebt:'Current debt',drawerBonus:'Bonus balance',drawerOps:'Operations',drawerBonusMenu:'Bonus',drawerSettings:'Settings',drawerLogout:'Sign out',opsTitle:'Operations',bonusTitle:'Bonus',bonusHist:'History',filterDay:'Today',filter1m:'1 month',filter3m:'3 months',statsCount:'Total sales',statsSell:'Sales amount',statsPaid:'Paid',statsDebt:'Debt',settings:'Settings',settingsLang:'Language',settingsCats:'Search categories',settingsUpdate:'Update',langTitle:'App language',catsTitle:'Categories',catsAdd:'+ Add',catsEmpty:'No categories. Tap + to add.',catsName:'Name',catsKeys:'Keywords (comma-separated)',catsSave:'Save',catsDelete:'Delete',updateTitle:'Update',updateCurrent:'Current version',updateCheck:'Check for updates',updateAvail:'available',updateBtn:'Update',updateNoNew:'App is up to date',catsOther:'Other',catsSub:' categories',langNames:{az:'Azərbaycan',en:'English',ru:'Русский'}},
-  ru:{tabProds:'Товары',tabMel:'Данные',srchPh:'Поиск товара...',emptyType:'Введите название...',emptyMore:'Введите больше...',secProds:'Товары на складе',drawerDebt:'Текущий долг',drawerBonus:'Бонусный баланс',drawerOps:'Операции',drawerBonusMenu:'Бонус',drawerSettings:'Настройки',drawerLogout:'Выйти',opsTitle:'Операции',bonusTitle:'Бонус',bonusHist:'История',filterDay:'Сегодня',filter1m:'1 месяц',filter3m:'3 месяца',statsCount:'Всего продаж',statsSell:'Сумма продаж',statsPaid:'Оплачено',statsDebt:'Долг',settings:'Настройки',settingsLang:'Язык',settingsCats:'Категории поиска',settingsUpdate:'Обновление',langTitle:'Язык приложения',catsTitle:'Категории',catsAdd:'+ Добавить',catsEmpty:'Нет категорий. Нажмите +.',catsName:'Название',catsKeys:'Ключевые слова (через запятую)',catsSave:'Сохранить',catsDelete:'Удалить',updateTitle:'Обновление',updateCurrent:'Текущая версия',updateCheck:'Проверить обновления',updateAvail:'доступна',updateBtn:'Обновить',updateNoNew:'Приложение актуально',catsOther:'Другое',catsSub:' категорий',langNames:{az:'Azərbaycan',en:'English',ru:'Русский'}}
-};
-let _lang=localStorage.getItem('apk_lang')||'az';
-function t(k){return(_LANGS[_lang]||_LANGS.az)[k]||k;}
-function applyLang(){
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(v!==undefined)el.textContent=v;});
-  const ps=document.getElementById('prodSearch');if(ps)ps.placeholder=t('srchPh');
-  _updateLangCheckmarks();
-  const sub=document.getElementById('settingsLangSub');
-  if(sub){const ln=(_LANGS[_lang]||_LANGS.az).langNames;if(ln)sub.textContent=ln[_lang]||'';}
-  _updateCatsSub();
-  const uv=document.getElementById('updateCurrentVer');if(uv)uv.textContent='v'+APP_VERSION;
-  const usub=document.getElementById('settingsUpdateSub');if(usub)usub.textContent='v'+APP_VERSION;
-}
-function _updateLangCheckmarks(){
-  ['az','en','ru'].forEach(l=>{
-    const opt=document.getElementById('langOpt_'+l);
-    const chk=document.getElementById('langChk_'+l);
-    if(opt)opt.classList.toggle('active',l===_lang);
-    if(chk)chk.style.display=l===_lang?'':'none';
-  });
-}
-function setLang(l){_lang=l;localStorage.setItem('apk_lang',l);applyLang();renderFilterBtns();}
-
-/* ── Kateqoriyalar ─────────────────────────── */
-let _cats=null;
-let _prodFilter=null;
-function initCats(){
-  const stored=localStorage.getItem('apk_categories');
-  if(stored!==null){try{_cats=JSON.parse(stored);}catch{_cats=[];}}
-  renderFilterBtns();
-  if(_cats===null) _autoDetectCats();
-}
-function _updateCatsSub(){
-  const el=document.getElementById('settingsCatsSub');
-  if(!el||!_cats) return;
-  el.textContent=_cats.length+(t('catsSub'));
-}
-async function _autoDetectCats(){
-  if(!SB_URL||!SB_KEY) return;
-  try{
-    const rows=await _sbGet('products?select=name&or=(name.ilike.LCD%25,name.ilike.BAT%25,name.ilike.COVER%25,name.ilike.FLEX%25)&limit=1');
-    if(rows&&rows.length>0){
-      _cats=[{id:'ekran',name:'Ekran',keys:['LCD','REF LCD']},{id:'bat',name:'Batareya',keys:['BAT','REF BAT']},{id:'cover',name:'Cover',keys:['COVER','REF COVER']},{id:'flex',name:'Flex',keys:['FLEX','REF FLEX']}];
-    } else {_cats=[];}
-  }catch(e){_cats=[];}
-  localStorage.setItem('apk_categories',JSON.stringify(_cats));
-  renderFilterBtns();_updateCatsSub();
-}
-function _saveCats(){localStorage.setItem('apk_categories',JSON.stringify(_cats||[]));renderFilterBtns();_updateCatsSub();}
-function renderFilterBtns(){
-  const bar=document.getElementById('prodFilterBar');if(!bar) return;
-  if(!_cats||!_cats.length){bar.innerHTML='';return;}
-  bar.innerHTML=_cats.map(c=>`<button class="filter-btn${_prodFilter===c.id?' active':''}" data-f="${c.id}" onclick="selectProdFilter('${c.id}')">${c.name}</button>`).join('')+`<button class="filter-btn${_prodFilter==='__diger__'?' active':''}" data-f="__diger__" onclick="selectProdFilter('__diger__')">${t('catsOther')}</button>`;
-}
+const APP_VERSION='2.4.5';
 
 async function checkUpdate(){
   try{
@@ -617,23 +459,13 @@ async function checkUpdate(){
     if(!r.ok) return;
     const d=await r.json();
     if(d.version&&d.version!==APP_VERSION){
-      window._updateUrl=d.url;window._hasUpdate=true;window._updateNewVer=d.version;
+      window._updateUrl=d.url;
       const vt=document.getElementById('updateVerText');
       if(vt)vt.textContent='v'+APP_VERSION+' → v'+d.version;
       document.getElementById('updateDialogOverlay').style.display='block';
       document.getElementById('updateDialogSheet').style.display='block';
-      _syncMenuBadges();
-      const ub=document.getElementById('settingsUpdateBadge');if(ub)ub.style.display='';
-      const st=document.getElementById('updateInfoStatus');if(st)st.textContent='v'+d.version+' '+t('updateAvail');
-      const db=document.getElementById('updateDoBtn');if(db)db.style.display='';
     }
   }catch(e){}
-}
-function _syncMenuBadges(){
-  const ub=document.getElementById('menuUpdateBadge');const bb=document.getElementById('menuBonusBadge');
-  if(!ub) return;
-  if(window._hasUpdate){ub.style.display='flex';if(bb)bb.style.display='none';}
-  else{ub.style.display='none';}
 }
 function closeUpdateDialog(){
   document.getElementById('updateDialogOverlay').style.display='none';
@@ -667,7 +499,6 @@ window._updateNeedsPermission=function(){
 };
 
 (function _init(){
-  applyLang();initCats();
   if (!SB_URL||!SB_KEY){document.getElementById('screenLogin').style.display='none';document.getElementById('screenSetup').style.display='flex';return;}
   const saved=localStorage.getItem('azela_user_email');
   if (saved){document.getElementById('screenLogin').style.display='none';document.getElementById('screenApp').style.display='flex';_autoLogin(saved);}
@@ -683,7 +514,7 @@ window._updateNeedsPermission=function(){
   });
 })();
 
-function resetSetup(){_clearCache();localStorage.removeItem('azela_sb_cfg');localStorage.removeItem('azela_user_email');localStorage.removeItem('apk_categories');setTimeout(()=>location.reload(),300);}
+function resetSetup(){_clearCache();localStorage.removeItem('azela_sb_cfg');localStorage.removeItem('azela_user_email');location.reload();}
 
 // ── QR SCANNER ──
 let _qrStream = null, _qrTimer = null;
@@ -759,7 +590,7 @@ function doSetup(){
   if (!sbk){if(err)err.textContent='Kod 2 daxil edin';return;}
   if (!sb.startsWith('http')){if(err)err.textContent='Kod 1 düzgün deyil';return;}
   localStorage.setItem('azela_sb_cfg',JSON.stringify({sbUrl:sb,sbKey:sbk}));
-  setTimeout(()=>location.reload(),300);
+  location.reload();
 }
 
 /* ── State ───────────────────────────────── */
@@ -1225,30 +1056,27 @@ function renderProds(list){
 }
 
 let _prodSearchTimer=null, _opsTimer=null;
+let _prodFilter=null;
 let _storyStatus=null, _storyTimer=null;
 
 function selectProdFilter(type){
   _prodFilter=(_prodFilter===type)?null:type;
-  renderFilterBtns();
+  document.querySelectorAll('.filter-btn[data-f]').forEach(b=>b.classList.toggle('active',b.dataset.f===_prodFilter));
   const q=(document.getElementById('prodSearch').value||'').trim();
   if(q) filterProds();
   else{
     const el=document.getElementById('prodList');
-    if(el) el.innerHTML='<div class="empty" style="padding:32px 20px;color:#94a3b8">'+t('emptyType')+'</div>';
+    if(el) el.innerHTML='<div class="empty" style="padding:32px 20px;color:#94a3b8">Məhsul adı yazın...</div>';
   }
 }
 
-function _pgKw(kw){return kw.trim().replace(/ /g,'%20')+'%25';}
 function _prodQuery(q){
   const p=[];
-  if(_prodFilter&&_cats&&_cats.length){
-    if(_prodFilter==='__diger__'){
-      _cats.forEach(c=>(c.keys||[]).forEach(kw=>{p.push('name=not.ilike.'+_pgKw(kw));}));
-    } else {
-      const cat=_cats.find(c=>c.id===_prodFilter);
-      if(cat&&cat.keys&&cat.keys.length) p.push('or=('+cat.keys.map(kw=>'name.ilike.'+_pgKw(kw)).join(',')+')');
-    }
-  }
+  if(_prodFilter==='ekran')      p.push('or=(name.ilike.LCD%25,name.ilike.REF%20LCD%25)');
+  else if(_prodFilter==='bat')   p.push('or=(name.ilike.BAT%25,name.ilike.REF%20BAT%25)');
+  else if(_prodFilter==='cover') p.push('or=(name.ilike.COVER%25,name.ilike.REF%20COVER%25)');
+  else if(_prodFilter==='flex')  p.push('or=(name.ilike.FLEX%25,name.ilike.REF%20FLEX%25)');
+  else if(_prodFilter==='diger') ['LCD','REF%20LCD','BAT','REF%20BAT','COVER','REF%20COVER','FLEX','REF%20FLEX'].forEach(x=>p.push('name=not.ilike.'+x+'%25'));
   if(q){
     const enc=encodeURIComponent('%'+q+'%');
     if(_prodFilter) p.push('name=ilike.'+enc);
@@ -1314,10 +1142,8 @@ async function _searchProds(q){
 /* ── Supabase ────────────────────────────── */
 async function _sbGet(path){
   if(!SB_URL||!SB_KEY) return null;
-  try{
-    const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
-    return r.ok?r.json():null;
-  }catch(e){return null;}
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  return r.ok?r.json():null;
 }
 async function _sbPost(path,body){
   if(!SB_URL||!SB_KEY) return;
@@ -1503,7 +1329,7 @@ async function loadProdsData(){
     if(pbRow)pbRow.style.display=_bonus>0?'':'none';
     const _mb=document.getElementById('menuBonusBadge');
     const _db=document.getElementById('drawerBonusBadge');
-    if(_mb)_mb.style.display=(_bonus>0&&!window._hasUpdate)?'flex':'none';
+    if(_mb)_mb.style.display=_bonus>0?'flex':'none';
     if(_db)_db.style.display=_bonus>0?'flex':'none';
 
     document.getElementById('tabBtn-melumat').style.display=(CAN.purchases||CAN.payments)?'':'none';
@@ -1686,117 +1512,11 @@ async function doLogin(){
 }
 
 function openProfile(){document.getElementById('profileBackdrop').classList.add('open');document.getElementById('screenProfile').classList.add('open');}
-function closeProfile(){
-  document.getElementById('profileBackdrop').classList.remove('open');
-  document.getElementById('screenProfile').classList.remove('open');
-  closeOpsDetail();closeBonusDetail();
-  ['screenSettings','screenLang','screenCats','screenUpdateInfo'].forEach(id=>{const s=document.getElementById(id);if(s){s.style.display='none';s.classList.remove('slide-in-right','slide-out-right');}});
-  closeCatEdit();
-}
+function closeProfile(){document.getElementById('profileBackdrop').classList.remove('open');document.getElementById('screenProfile').classList.remove('open');closeOpsDetail();closeBonusDetail();}
 function openOpsDetail(){const s=document.getElementById('screenOpsDetail');if(!s)return;s.style.display='flex';s.classList.remove('slide-in-right');void s.offsetWidth;s.classList.add('slide-in-right');setTimeout(_redrawCharts,80);}
 function closeOpsDetail(){const s=document.getElementById('screenOpsDetail');if(!s)return;s.classList.remove('slide-in-right');s.classList.add('slide-out-right');setTimeout(()=>{s.style.display='none';s.classList.remove('slide-out-right');},200);}
 function openBonusDetail(){const s=document.getElementById('screenBonusDetail');if(!s)return;s.style.display='flex';s.classList.remove('slide-in-right');void s.offsetWidth;s.classList.add('slide-in-right');}
 function closeBonusDetail(){const s=document.getElementById('screenBonusDetail');if(!s)return;s.classList.remove('slide-in-right');s.classList.add('slide-out-right');setTimeout(()=>{s.style.display='none';s.classList.remove('slide-out-right');},200);}
-/* ── Ayarlar ────────────────────────────────── */
-function openSettings(){
-  const s=document.getElementById('screenSettings');if(!s)return;
-  applyLang();_updateCatsSub();
-  s.style.display='flex';s.classList.remove('slide-in-right');void s.offsetWidth;s.classList.add('slide-in-right');
-}
-function closeSettings(){
-  const s=document.getElementById('screenSettings');if(!s)return;
-  s.classList.remove('slide-in-right');s.classList.add('slide-out-right');
-  setTimeout(()=>{s.style.display='none';s.classList.remove('slide-out-right');},200);
-}
-function openLangScreen(){
-  const s=document.getElementById('screenLang');if(!s)return;
-  _updateLangCheckmarks();
-  s.style.display='flex';s.classList.remove('slide-in-right');void s.offsetWidth;s.classList.add('slide-in-right');
-}
-function closeLangScreen(){
-  const s=document.getElementById('screenLang');if(!s)return;
-  s.classList.remove('slide-in-right');s.classList.add('slide-out-right');
-  setTimeout(()=>{s.style.display='none';s.classList.remove('slide-out-right');},200);
-}
-function openCatsScreen(){
-  const s=document.getElementById('screenCats');if(!s)return;
-  renderCatsList();
-  s.style.display='flex';s.classList.remove('slide-in-right');void s.offsetWidth;s.classList.add('slide-in-right');
-}
-function closeCatsScreen(){
-  const s=document.getElementById('screenCats');if(!s)return;
-  s.classList.remove('slide-in-right');s.classList.add('slide-out-right');
-  setTimeout(()=>{s.style.display='none';s.classList.remove('slide-out-right');},200);
-}
-function renderCatsList(){
-  const el=document.getElementById('catsList');if(!el) return;
-  if(!_cats||!_cats.length){el.innerHTML='<div class="empty" style="padding:40px 20px">'+t('catsEmpty')+'</div>';return;}
-  el.innerHTML=_cats.map((c,i)=>`<div style="display:flex;align-items:center;padding:14px 20px;background:#fff;margin:0 12px 2px;border-radius:16px;cursor:pointer" onclick="openCatEdit(${i})"><div style="flex:1"><div style="font-size:15px;font-weight:700;color:#1e293b">${c.name}</div><div style="font-size:12px;color:#94a3b8;margin-top:2px">${(c.keys||[]).join(', ')}</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>`).join('');
-}
-let _catEditIdx=-1;
-function openCatEdit(idx){
-  _catEditIdx=idx;
-  const name=document.getElementById('catEditName'),keys=document.getElementById('catEditKeys'),delBtn=document.getElementById('catEditDeleteBtn');
-  if(idx>=0&&_cats&&_cats[idx]){
-    if(name)name.value=_cats[idx].name||'';
-    if(keys)keys.value=(_cats[idx].keys||[]).join(', ');
-    if(delBtn)delBtn.style.display='';
-  } else {
-    if(name)name.value='';if(keys)keys.value='';if(delBtn)delBtn.style.display='none';
-  }
-  document.getElementById('catEditBackdrop').style.display='block';
-  document.getElementById('catEditSheet').style.display='block';
-}
-function closeCatEdit(){
-  const cb=document.getElementById('catEditBackdrop'),cs=document.getElementById('catEditSheet');
-  if(cb)cb.style.display='none';if(cs)cs.style.display='none';
-}
-function saveCatEdit(){
-  const name=(document.getElementById('catEditName')?.value||'').trim();
-  const keysRaw=(document.getElementById('catEditKeys')?.value||'').trim();
-  if(!name) return;
-  const keys=keysRaw?keysRaw.split(',').map(k=>k.trim()).filter(Boolean):[];
-  if(!_cats) _cats=[];
-  if(_catEditIdx>=0&&_cats[_catEditIdx]){
-    _cats[_catEditIdx]={id:_cats[_catEditIdx].id,name,keys};
-  } else {
-    const id='cat_'+(Date.now()%100000);
-    _cats.push({id,name,keys});
-  }
-  _saveCats();closeCatEdit();renderCatsList();_updateCatsSub();
-}
-function deleteCatEdit(){
-  if(_catEditIdx<0||!_cats) return;
-  _cats.splice(_catEditIdx,1);
-  if(_prodFilter&&!_cats.find(c=>c.id===_prodFilter)) _prodFilter=null;
-  _saveCats();closeCatEdit();renderCatsList();_updateCatsSub();
-}
-function openUpdateScreen(){
-  const s=document.getElementById('screenUpdateInfo');if(!s)return;
-  const uv=document.getElementById('updateCurrentVer');if(uv)uv.textContent='v'+APP_VERSION;
-  const ub=document.getElementById('settingsUpdateBadge');if(ub)ub.style.display='none';
-  if(window._hasUpdate&&window._updateNewVer){
-    const st=document.getElementById('updateInfoStatus');if(st)st.textContent='v'+window._updateNewVer+' '+t('updateAvail');
-    const db=document.getElementById('updateDoBtn');if(db)db.style.display='';
-  } else {
-    const st=document.getElementById('updateInfoStatus');if(st)st.textContent='';
-    const db=document.getElementById('updateDoBtn');if(db)db.style.display='none';
-  }
-  s.style.display='flex';s.classList.remove('slide-in-right');void s.offsetWidth;s.classList.add('slide-in-right');
-}
-function closeUpdateScreen(){
-  const s=document.getElementById('screenUpdateInfo');if(!s)return;
-  s.classList.remove('slide-in-right');s.classList.add('slide-out-right');
-  setTimeout(()=>{s.style.display='none';s.classList.remove('slide-out-right');},200);
-}
-async function checkUpdateFromSettings(){
-  const btn=document.getElementById('updateCheckBtn');
-  if(btn){btn.textContent='...';btn.disabled=true;}
-  await checkUpdate();
-  if(btn){btn.textContent=t('updateCheck');btn.disabled=false;}
-  if(!window._hasUpdate){const st=document.getElementById('updateInfoStatus');if(st)st.textContent=t('updateNoNew');}
-}
-
 function doLogout(){
   if(_heartbeatTimer){clearInterval(_heartbeatTimer);_heartbeatTimer=null;}
   if(_refreshTimer){clearInterval(_refreshTimer);_refreshTimer=null;}
@@ -1813,9 +1533,9 @@ function doLogout(){
 }
 </script>
 <div id="melumatPillNav">
-  <button class="pill-btn active" onclick="setMelumatFilter('day',this,0)" data-i18n="filterDay">Bu gün</button>
-  <button class="pill-btn" onclick="setMelumatFilter('m1',this,1)" data-i18n="filter1m">Bir ay</button>
-  <button class="pill-btn" onclick="setMelumatFilter('m3',this,2)" data-i18n="filter3m">Üç ay</button>
+  <button class="pill-btn active" onclick="setMelumatFilter('day',this,0)">Bu gün</button>
+  <button class="pill-btn" onclick="setMelumatFilter('m1',this,1)">Bir ay</button>
+  <button class="pill-btn" onclick="setMelumatFilter('m3',this,2)">Üç ay</button>
 </div>
 </body>
 </html>

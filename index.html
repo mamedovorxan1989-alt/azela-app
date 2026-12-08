@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZELA Pro — Biznes İdarəetmə Sistemi</title>
+<title>AZELA — Biznes İdarəetmə Sistemləri</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9864441297052582"
+     crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#f2f6f9;
@@ -11,55 +13,36 @@
   --pl:#e4eff6;
   --pm:#2e7eaa;
   --pd:#0f2e45;
-  --pg:#b8975a;
   --border:#cfe0ec;
   --text:#0f2030;
   --text2:#3d5d72;
   --text3:#7fa2b8;
   --sh:0 4px 24px rgba(15,46,69,.1);
-  --sh-sm:0 2px 10px rgba(15,46,69,.07);
+  --green:#1a7a4e;
+  --teal:#2AB7A9;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-a{text-decoration:none}
+a{text-decoration:none;color:inherit}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(242,246,249,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(242,246,249,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
 .n-logo{font-size:22px;font-weight:900;color:var(--pd);letter-spacing:.14em}
 .n-logo span{color:var(--pm)}
-.n-dl{display:flex;align-items:center;gap:8px;padding:9px 20px;background:var(--pd);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .18s;letter-spacing:.01em}
-.n-dl:hover{background:var(--pm)}
-.n-dl svg{flex-shrink:0}
+.n-links{display:flex;align-items:center;gap:4px}
+.n-link{padding:7px 16px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .15s;background:transparent;border:none;font-family:inherit}
+.n-link:hover{background:var(--pl);color:var(--pd)}
+.n-link.active{background:var(--pd);color:#fff}
+.n-wa{display:flex;align-items:center;gap:7px;padding:8px 18px;background:#25d366;color:#fff;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:opacity .15s}
+.n-wa:hover{opacity:.88}
 
-/* PANEL OVERLAY */
-.ov{position:fixed;inset:0;background:rgba(15,46,69,.38);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
-.ov.on{opacity:1;pointer-events:all}
-.rp{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:100vw;background:#fff;z-index:201;transform:translateX(110%);transition:transform .3s cubic-bezier(.25,0,.1,1);box-shadow:-6px 0 40px rgba(15,46,69,.16);display:flex;flex-direction:column}
-.rp.on{transform:translateX(0)}
-.rp-h{padding:20px 18px 16px;background:var(--pd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.rp-ht{font-size:15px;font-weight:800;color:#fff;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
-.rp-x{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;border:none;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;font-family:inherit;line-height:1}
-.rp-x:hover{background:rgba(255,255,255,.28)}
-.rp-b{padding:14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+/* SECTIONS */
+.section{display:none;padding-top:62px}
+.section.active{display:block}
 
-/* DL CARDS */
-.dlc{border-radius:14px;border:1.5px solid var(--border);background:#fff;padding:16px 18px;transition:box-shadow .15s}
-.dlc:hover{box-shadow:var(--sh)}
-.dlc-h{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-.dlc-ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dlc-name{font-size:14px;font-weight:800;color:var(--text)}
-.dlc-sub{font-size:11.5px;color:var(--text3);margin-top:2px}
-.dlc-desc{font-size:12.5px;color:var(--text2);line-height:1.65;margin-bottom:13px}
-.dl-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;border-radius:9px;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:opacity .15s;color:#fff}
-.dl-btn:hover{opacity:.87}
-.dl-btn.win{background:var(--pd)}
-.dl-btn.apk{background:#1a7a4e}
-.dl-btn.cust{background:var(--pm)}
-.dl-ver{font-size:11px;color:var(--text3);text-align:center;margin-top:7px}
-.dl-mob{font-size:11.5px;background:var(--pl);border-radius:8px;padding:9px 12px;color:var(--text2);text-align:center;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px}
-
-/* HERO */
-.hero{padding:130px 32px 72px;text-align:center}
+/* ── HOME ── */
+.hero{padding:100px 32px 64px;text-align:center}
 .h-badge{display:inline-flex;align-items:center;gap:6px;background:var(--pl);color:var(--pm);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px;border:1px solid var(--border)}
 .h-title{font-size:54px;font-weight:900;color:var(--pd);line-height:1.08;margin-bottom:14px;letter-spacing:-.02em;max-width:700px;margin-left:auto;margin-right:auto}
 .h-title span{color:var(--pm)}
@@ -70,58 +53,104 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(242,246,249,
 .h-btn-s{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:transparent;color:var(--pd);border-radius:12px;font-size:15px;font-weight:700;border:2px solid var(--border);cursor:pointer;font-family:inherit;transition:all .18s}
 .h-btn-s:hover{border-color:var(--pm);color:var(--pm)}
 
-/* SECTION */
-.sec{max-width:1080px;margin:0 auto;padding:0 32px 80px}
-.sec-ttl{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:28px;text-align:center}
+/* STATS */
+.stats{display:flex;justify-content:center;gap:48px;padding:0 32px 72px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-n{font-size:36px;font-weight:900;color:var(--pd)}
+.stat-l{font-size:13px;color:var(--text3);font-weight:600;margin-top:4px}
 
 /* FEAT GRID */
+.sec{max-width:1080px;margin:0 auto;padding:0 32px 80px}
+.sec-ttl{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:28px;text-align:center}
 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.fc{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 20px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;text-align:left}
+.fc{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 20px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
 .fc:hover{border-color:var(--pm);box-shadow:0 8px 32px rgba(46,126,170,.14);transform:translateY(-3px)}
 .fc:hover .fc-arr{opacity:1;transform:translate(0,0)}
-.fc:active{transform:translateY(-1px)}
 .fc-arr{position:absolute;top:16px;right:16px;color:var(--pm);font-size:17px;font-weight:800;opacity:0;transform:translate(-5px,-5px);transition:all .18s}
 .fi{width:44px;height:44px;margin-bottom:11px;color:var(--pd)}
-.fi svg{display:block}
 .fn{font-size:14px;font-weight:800;color:var(--pd);margin-bottom:6px}
 .ft{font-size:12.5px;color:var(--text2);line-height:1.6}
+
+/* AD PANELS */
+.ad-wrap{max-width:1080px;margin:0 auto;padding:0 32px 40px;text-align:center}
+.ad-slot{background:#f8fafc;border:1.5px dashed #cfe0ec;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#b0c4d4;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;width:100%}
 
 /* MODAL */
 .mo{position:fixed;inset:0;background:rgba(15,46,69,.42);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
 .mo.on{opacity:1;pointer-events:all}
 .mm{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:34px;box-shadow:0 24px 64px rgba(15,46,69,.22);transform:scale(.95) translateY(10px);transition:transform .22s;max-height:88vh;overflow-y:auto;position:relative}
 .mo.on .mm{transform:scale(1) translateY(0)}
-.mm-x{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:8px;background:var(--pl);color:var(--text2);border:none;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:background .15s;line-height:1}
+.mm-x{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:8px;background:var(--pl);color:var(--text2);border:none;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;line-height:1}
 .mm-x:hover{background:var(--border)}
 .mm-ico{width:64px;height:64px;margin-bottom:14px;color:var(--pd)}
-.mm-ico svg{display:block}
 .mm-title{font-size:22px;font-weight:900;color:var(--pd);margin-bottom:6px}
 .mm-sub{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pm);margin-bottom:18px}
 .mm-desc{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:14px}
 .mm-list{display:flex;flex-direction:column;gap:7px}
 .mm-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--text2);list-style:none;line-height:1.55}
-.mm-list li::before{content:'✓';color:var(--pm);font-weight:900;flex-shrink:0;font-size:13px;margin-top:1px}
-.mm-close{margin-top:22px;width:100%;padding:12px;background:var(--pd);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.mm-list li::before{content:'✓';color:var(--pm);font-weight:900;flex-shrink:0;margin-top:1px}
+.mm-close{margin-top:22px;width:100%;padding:12px;background:var(--pd);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .mm-close:hover{background:var(--pm)}
+
+/* ── PRODUCTS ── */
+.prod-hero{padding:80px 32px 48px;text-align:center;background:linear-gradient(160deg,#f0f6fb 0%,#e8f2f9 100%)}
+.prod-hero h2{font-size:38px;font-weight:900;color:var(--pd);margin-bottom:10px;letter-spacing:-.01em}
+.prod-hero p{font-size:16px;color:var(--text2);max-width:520px;margin:0 auto}
+
+.prod-grid{max-width:1080px;margin:0 auto;padding:56px 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+.pc{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:28px 24px 24px;display:flex;flex-direction:column;transition:all .18s;position:relative;overflow:hidden}
+.pc:hover{box-shadow:0 12px 40px rgba(15,46,69,.13);transform:translateY(-4px);border-color:var(--pm)}
+.pc-badge{position:absolute;top:16px;right:16px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.pc-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex-shrink:0}
+.pc-name{font-size:18px;font-weight:900;color:var(--pd);margin-bottom:4px}
+.pc-type{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.pc-desc{font-size:13px;color:var(--text2);line-height:1.7;flex:1;margin-bottom:20px}
+.pc-feats{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.pc-feat{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2)}
+.pc-feat::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.pc-sep{height:1px;background:var(--border);margin-bottom:20px}
+.pc-dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:11px;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:opacity .15s;color:#fff}
+.pc-dl:hover{opacity:.88}
+.pc-dl-sub{font-size:11px;color:var(--text3);text-align:center;margin-top:8px}
+.pc-mobile-note{font-size:11.5px;background:var(--pl);border-radius:8px;padding:9px 12px;color:var(--text2);text-align:center;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+
+/* ── CONTACT ── */
+.ct-sec{background:linear-gradient(135deg,var(--pd) 0%,#1a5a8a 100%);padding:80px 32px;text-align:center}
+.ct-ttl{font-size:34px;font-weight:900;color:#fff;margin-bottom:10px}
+.ct-sub{font-size:16px;color:rgba(255,255,255,.72);margin-bottom:40px;line-height:1.65;max-width:480px;margin-left:auto;margin-right:auto}
+.ct-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.ct-wa{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:#25d366;color:#fff;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:opacity .15s}
+.ct-wa:hover{opacity:.88}
+.ct-info{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;background:rgba(255,255,255,.12);color:#fff;border-radius:12px;font-size:15px;font-weight:600;border:1.5px solid rgba(255,255,255,.22)}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.45);text-decoration:none;transition:transform .18s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-pulse{position:absolute;inset:0;border-radius:50%;background:#25d366;animation:wapulse 2.2s infinite;opacity:.5}
+@keyframes wapulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
 
 /* FOOTER */
 footer{text-align:center;padding:28px 20px;font-size:12px;color:var(--text3);border-top:1px solid var(--border);background:rgba(255,255,255,.6)}
 
-/* HELPERS */
-.desktop-only{display:flex}
-.mobile-only{display:none}
-@media(max-width:700px){
-  .desktop-only{display:none!important}
-  .mobile-only{display:flex!important}
+/* RESPONSIVE */
+@media(max-width:900px){
+  .fg{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:900px){.fg{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:580px){
-  .fg{grid-template-columns:1fr}
+@media(max-width:600px){
+  .fg,.prod-grid{grid-template-columns:1fr}
   .h-title{font-size:36px}
+  .prod-hero h2{font-size:28px}
   nav{padding:0 16px}
-  .hero{padding:96px 16px 56px}
-  .sec{padding:0 16px 56px}
-  .rp{width:100vw}
+  .n-links{gap:0}
+  .n-link{padding:7px 10px;font-size:12px}
+  .n-wa{padding:7px 12px;font-size:12px}
+  .hero{padding:88px 16px 48px}
+  .sec,.ad-wrap{padding-left:16px;padding-right:16px}
+  .prod-grid{padding:32px 16px}
+  .stats{gap:28px}
+  .wa-float{bottom:16px;right:16px;width:52px;height:52px}
 }
 </style>
 </head>
@@ -130,126 +159,219 @@ footer{text-align:center;padding:28px 20px;font-size:12px;color:var(--text3);bor
 <!-- NAV -->
 <nav>
   <div class="n-logo">AZELA<span>·</span></div>
-  <button class="n-dl" onclick="openRP()">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    Yüklə / Lahiyələr
-  </button>
+  <div class="n-links">
+    <button class="n-link active" onclick="showSection('home',this)">Ana Səhifə</button>
+    <button class="n-link" onclick="showSection('products',this)">AZELA Məhsulları</button>
+    <button class="n-link" onclick="showSection('contact',this)">Əlaqə</button>
+  </div>
+  <a href="https://wa.me/994557496949" target="_blank" class="n-wa">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    WhatsApp
+  </a>
 </nav>
 
-<!-- PANEL OVERLAY -->
-<div class="ov" id="ov" onclick="closeRP()"></div>
-<div class="rp" id="rp">
-  <div class="rp-h">
-    <div class="rp-ht">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-      Lahiyələr &amp; Yükləmə
-    </div>
-    <button class="rp-x" onclick="closeRP()">×</button>
-  </div>
-  <div class="rp-b">
+<!-- ══════════ HOME ══════════ -->
+<div class="section active" id="sec-home">
 
-    <!-- AZELA Pro (Windows) -->
-    <div class="dlc">
-      <div class="dlc-h">
-        <div class="dlc-ico" style="background:#e4eff6">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pd)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <div>
-          <div class="dlc-name">AZELA Pro</div>
-          <div class="dlc-sub">Windows masaüstü · Admin + Kassa</div>
-        </div>
+  <div class="hero">
+    <div class="h-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      Kiçik və orta biznes üçün
+    </div>
+    <h1 class="h-title">Biznesinizi <span>AZELA</span> ilə<br>idarə edin</h1>
+    <p class="h-sub">Anbar, satış, müştəri idarəetməsi və hesabatları tək bir proqramda. Tam offline, bütün məlumatlar sizin kompüterinizdə.</p>
+    <div class="h-btns">
+      <button class="h-btn-p" onclick="showSection('products',document.querySelectorAll('.n-link')[1])">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Məhsullara bax
+      </button>
+      <button class="h-btn-s" onclick="showSection('contact',document.querySelectorAll('.n-link')[2])">
+        Sifariş et →
+      </button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">19+</div><div class="stat-l">Panel & modul</div></div>
+    <div class="stat"><div class="stat-n">685+</div><div class="stat-l">Funksiya</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Offline işləyir</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Platform (Win + Android)</div></div>
+  </div>
+
+  <!-- AD SLOT 1 -->
+  <div class="ad-wrap">
+    <div class="ad-slot" style="min-height:90px">
+      <!-- Google AdSense — 728x90 leaderboard -->
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-ttl">Nə edə bilərsiniz</div>
+    <div class="fg" id="fg"></div>
+  </div>
+
+  <!-- AD SLOT 2 -->
+  <div class="ad-wrap" style="padding-top:0">
+    <div class="ad-slot" style="min-height:250px;max-width:400px;margin:0 auto">
+      <!-- Google AdSense — 300x250 rectangle -->
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ PRODUCTS ══════════ -->
+<div class="section" id="sec-products">
+
+  <div class="prod-hero">
+    <h2>AZELA Məhsulları</h2>
+    <p>Biznesinizin ehtiyacına uyğun həll — Windows proqramı və Android tətbiqləri</p>
+  </div>
+
+  <!-- AD SLOT 3 -->
+  <div class="ad-wrap" style="padding-top:40px;padding-bottom:0">
+    <div class="ad-slot" style="min-height:90px">
+      <!-- Google AdSense — 728x90 leaderboard -->
+    </div>
+  </div>
+
+  <div class="prod-grid">
+
+    <!-- AZELA Pro -->
+    <div class="pc">
+      <div class="pc-badge" style="background:#e4eff6;color:var(--pd)">Windows</div>
+      <div class="pc-ico" style="background:#e4eff6">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--pd)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </div>
-      <div class="dlc-desc">Tam idarəetmə sistemi — anbar, satış, müştəri, hesabat. Admin panel + Kassa pəncərəsi paralel işləyir.</div>
-      <a href="#" id="proDownBtn" class="dl-btn win desktop-only">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <div class="pc-name">AZELA Pro</div>
+      <div class="pc-type" style="color:var(--pm)">Admin Panel + Kassa</div>
+      <div class="pc-desc">Tam anbar və satış idarəetmə sistemi. 19 panel, hesabatlar, müştəri borcu, Kassa pəncərəsi, Android APK-larla sinxron.</div>
+      <div class="pc-feats">
+        <div class="pc-feat" style="--c:var(--pm)"><span style="width:6px;height:6px;border-radius:50%;background:var(--pm);flex-shrink:0;display:inline-block"></span>Alış, satış, nisyə, qaytarma</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--pm);flex-shrink:0;display:inline-block"></span>Müştəri borcu və ödəniş tarixçəsi</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--pm);flex-shrink:0;display:inline-block"></span>Qazanc hesabatları — mala, müştəriyə</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--pm);flex-shrink:0;display:inline-block"></span>Barkod oxuyucu dəstəyi</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--pm);flex-shrink:0;display:inline-block"></span>Etiket çapı (Xprinter)</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--pm);flex-shrink:0;display:inline-block"></span>100% offline, avtomatik yedəkləmə</div>
+      </div>
+      <div class="pc-sep"></div>
+      <a href="#" id="proDownBtn" class="pc-dl desktop-only" style="background:var(--pd)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Windows üçün yüklə (.exe)
       </a>
-      <div class="dl-mob mobile-only">
+      <div class="pc-mobile-note mobile-only">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        Bu proqram yalnız Windows kompüteri üçündür
+        Yalnız Windows kompüteri üçündür
       </div>
-      <div class="dl-ver" id="proVerTxt">· Windows 10 / 11 · 64-bit</div>
+      <div class="pc-dl-sub" id="proVerTxt">Windows 10 / 11 · 64-bit</div>
     </div>
 
-    <!-- AZELA Pro APK -->
-    <div class="dlc">
-      <div class="dlc-h">
-        <div class="dlc-ico" style="background:#e2f4ed">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a7a4e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
-        </div>
-        <div>
-          <div class="dlc-name">AZELA Pro APK</div>
-          <div class="dlc-sub">Android · Müştəri tətbiqi</div>
-        </div>
+    <!-- Customer APK -->
+    <div class="pc">
+      <div class="pc-badge" style="background:#e2f4ed;color:var(--green)">Android</div>
+      <div class="pc-ico" style="background:#e2f4ed">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
       </div>
-      <div class="dlc-desc">Müştərilər telefondan öz borcunu, alışlarını və məhsul qiymətlərini görür. Gmail ilə giriş.</div>
-      <a href="/AZELA-Customer-v2.4.6.apk" class="dl-btn apk">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <div class="pc-name">AZELA Müştəri</div>
+      <div class="pc-type" style="color:var(--green)">Android Tətbiqi</div>
+      <div class="pc-desc">Müştərilər öz telefonlarından borcunu, alış tarixçəsini və məhsul qiymətlərini görə bilir. Gmail ilə giriş.</div>
+      <div class="pc-feats">
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;display:inline-block"></span>Cari borc məbləği anlıq</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;display:inline-block"></span>Bütün alış tarixçəsi</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;display:inline-block"></span>Stokdakı məhsullar və qiymətlər</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;display:inline-block"></span>Bonus balansı sistemi</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;display:inline-block"></span>Gmail hesabı ilə giriş</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;display:inline-block"></span>Android 7+ dəstəyi</div>
+      </div>
+      <div class="pc-sep"></div>
+      <a href="/AZELA-Customer-v2.4.5.apk" class="pc-dl" style="background:var(--green)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Android üçün yüklə (.apk)
       </a>
-      <div class="dl-ver">v2.4.6 · com.azela.customer · Android 7+</div>
+      <div class="pc-dl-sub">v2.4.5 · com.azela.customer</div>
+      <a href="/customer.html" class="pc-dl" style="background:#fff;color:var(--green);border:1.5px solid var(--green);margin-top:8px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+        iPhone üçün: Müştəri Portalı
+      </a>
+      <div class="pc-dl-sub">Safari → Paylaş → Ana ekrana əlavə et</div>
     </div>
 
     <!-- GRADLY -->
-    <div class="dlc">
-      <div class="dlc-h">
-        <div class="dlc-ico" style="background:#ede8f8">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6c3fc5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        </div>
-        <div>
-          <div class="dlc-name">GRADLY</div>
-          <div class="dlc-sub">Windows · İmtahan Vərəqi Oxuyucu</div>
-        </div>
+    <div class="pc">
+      <div class="pc-badge" style="background:#fff4ee;color:#e8661a">Tezliklə</div>
+      <div class="pc-ico" style="background:#fff4ee">
+        <svg width="30" height="30" viewBox="0 0 32 32">
+          <rect x="0.5" y="0.5" width="9" height="9" rx="2.5" fill="#3aa0a0"/>
+          <rect x="11.5" y="0.5" width="9" height="9" rx="2.5" fill="none" stroke="#3aa0a0" stroke-width="1.8"/>
+          <rect x="22.5" y="0.5" width="9" height="9" rx="2.5" fill="#2b8080"/>
+          <rect x="0.5" y="11.5" width="9" height="9" rx="2.5" fill="none" stroke="#3aa0a0" stroke-width="1.8"/>
+          <rect x="11.5" y="11.5" width="9" height="9" rx="2.5" fill="#e8661a"/>
+          <rect x="22.5" y="11.5" width="9" height="9" rx="2.5" fill="none" stroke="#3aa0a0" stroke-width="1.8"/>
+          <rect x="0.5" y="22.5" width="9" height="9" rx="2.5" fill="#3aa0a0"/>
+          <rect x="11.5" y="22.5" width="9" height="9" rx="2.5" fill="none" stroke="#3aa0a0" stroke-width="1.8"/>
+          <rect x="22.5" y="22.5" width="9" height="9" rx="2.5" fill="#2b8080"/>
+        </svg>
       </div>
-      <div class="dlc-desc">OMR texnologiyası ilə imtahan vərəqlərini avtomatik oxuyur. OpenCV + Gemini AI, offline və online rejim.</div>
-      <div class="dl-ver" style="margin-top:10px;color:#6c3fc5;font-weight:600;font-size:13px">⏳ Tezliklə...</div>
+      <div class="pc-name">GRADLY</div>
+      <div class="pc-type" style="color:#e8661a">VİQM İmtahan Sistemi</div>
+      <div class="pc-desc">VİQM standart imtahan vərəqlərini avtomatik oxuyub PDF və Excel hesabat çıxarır. Offline və online (Gemini AI) rejim.</div>
+      <div class="pc-feats">
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:#e8661a;flex-shrink:0;display:inline-block"></span>VİQM vərəqini avtomatik oxu</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:#e8661a;flex-shrink:0;display:inline-block"></span>PDF və Excel hesabat</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:#e8661a;flex-shrink:0;display:inline-block"></span>Offline + Online (Gemini AI)</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:#e8661a;flex-shrink:0;display:inline-block"></span>İmtahan şablonları və bal sistemi</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:#e8661a;flex-shrink:0;display:inline-block"></span>Nəticələr filtri və ixrac</div>
+        <div class="pc-feat"><span style="width:6px;height:6px;border-radius:50%;background:#e8661a;flex-shrink:0;display:inline-block"></span>WhatsApp ilə göndər</div>
+      </div>
+      <div class="pc-sep"></div>
+      <div style="text-align:center;padding:13px 0;background:#fff4ee;border-radius:11px">
+        <div style="font-size:13px;font-weight:800;color:#e8661a;letter-spacing:.04em">🔧 Hazırlanır</div>
+        <div style="font-size:11px;color:#b04c10;margin-top:5px">Bildiriş üçün WhatsApp-dan yazın</div>
+      </div>
+      <div class="pc-dl-sub" style="margin-top:10px">Windows 10 / 11 · 64-bit</div>
     </div>
 
-    <!-- AZELA Müştəri -->
-    <div class="dlc">
-      <div class="dlc-h">
-        <div class="dlc-ico" style="background:#e4eff6">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pd)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <div>
-          <div class="dlc-name">AZELA Müştəri</div>
-          <div class="dlc-sub">Müştəri tətbiqləri</div>
-        </div>
-      </div>
-      <div class="dlc-desc">Müştərilər üçün hazırlanmış tətbiq toplusu. Borc, alış tarixçəsi, bonus balansı, məhsul siyahısı.</div>
-      <a href="customer.html" class="dl-btn cust">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        Müştəri portalına keç
+  </div>
+
+  <!-- AD SLOT 4 -->
+  <div class="ad-wrap" style="padding-top:0">
+    <div class="ad-slot" style="min-height:90px">
+      <!-- Google AdSense — 728x90 leaderboard -->
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div class="section" id="sec-contact">
+  <div class="ct-sec" style="min-height:calc(100vh - 62px);display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div style="font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:16px">Bizimlə əlaqə</div>
+    <div class="ct-ttl">Sifariş və ya sual üçün</div>
+    <div class="ct-sub">Demo görmək, qiymət öyrənmək və ya quraşdırma üçün WhatsApp-dan yazın. Tez cavab veririk.</div>
+    <div class="ct-btns">
+      <a href="https://wa.me/994557496949" target="_blank" class="ct-wa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp-da Yaz
       </a>
-      <div class="dl-ver">AZELA Customer Portal</div>
+      <div class="ct-info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +994 55 749 69 49
+      </div>
     </div>
-
+    <div style="display:flex;gap:40px;flex-wrap:wrap;justify-content:center">
+      <div style="text-align:center">
+        <div style="font-size:28px;font-weight:900;color:#fff">5 dəq</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:4px">Ortalama cavab vaxtı</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:28px;font-weight:900;color:#fff">Pulsuz</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:4px">Demo və quraşdırma məsləhəti</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:28px;font-weight:900;color:#fff">1 gün</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:4px">Quraşdırma müddəti</div>
+      </div>
+    </div>
   </div>
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="h-badge">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-    Kiçik və orta biznes üçün
-  </div>
-  <h1 class="h-title">Biznesinizi <span>AZELA</span> ilə<br>idarə edin</h1>
-  <p class="h-sub">Anbar, satış, müştəri idarəetməsi və hesabatları tək bir proqramda birləşdirin. Tam offline, bütün məlumatlar sizin kompüterinizdə.</p>
-  <div class="h-btns">
-    <button class="h-btn-p" id="heroVerBtn" onclick="openRP()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Yüklə
-    </button>
-    <button class="h-btn-s" onclick="document.querySelector('.sec').scrollIntoView({behavior:'smooth'})">
-      Xüsusiyyətlərə bax ↓
-    </button>
-  </div>
-</div>
-
-<!-- FEATURES -->
-<div class="sec">
-  <div class="sec-ttl">Nə edə bilərsiniz</div>
-  <div class="fg" id="fg"></div>
 </div>
 
 <!-- FEATURE MODAL -->
@@ -265,95 +387,84 @@ footer{text-align:center;padding:28px 20px;font-size:12px;color:var(--text3);bor
   </div>
 </div>
 
-<footer>© 2026 AZELA. Bütün hüquqlar qorunur.</footer>
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/994557496949" target="_blank" class="wa-float" title="WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<footer>© 2026 AZELA · <a href="https://wa.me/994557496949" target="_blank" style="color:var(--pm)">+994 55 749 69 49</a></footer>
 
 <script>
-function openRP(){document.getElementById('ov').classList.add('on');document.getElementById('rp').classList.add('on');document.body.style.overflow='hidden'}
-function closeRP(){document.getElementById('ov').classList.remove('on');document.getElementById('rp').classList.remove('on');document.body.style.overflow=''}
+// Section navigation
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.n-link').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
 
+// Feature icons
 const IC = [
-  // 0 Alış Qaimələri — file-text
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>`,
-  // 1 Satış və Kassa — shopping-cart
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
-  // 2 Müştəri İdarəetməsi — users
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  // 3 Anbar və Stok — package
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-  // 4 Qazanc Hesabatları — bar-chart
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`,
-  // 5 İadə və Əvəz — refresh-cw
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>`,
-  // 6 Şirkət Bölməsi — building
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><line x1="10" y1="6" x2="14" y2="6"/><line x1="10" y1="10" x2="14" y2="10"/><line x1="10" y1="14" x2="14" y2="14"/><line x1="10" y1="18" x2="14" y2="18"/></svg>`,
-  // 7 Müştəri Tətbiqi — smartphone
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><line x1="10" y1="6" x2="14" y2="6"/><line x1="10" y1="10" x2="14" y2="10"/></svg>`,
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>`,
-  // 8 Offline · Yerli Data — database
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
 ];
 
-const FD=[
-  {ttl:'Alış Qaimələri',sub:'Alış · Stok · Tarixçə',
-   desc:'Təchizatçıdan alınan malları sistem vasitəsilə qeyd edin. Stok avtomatik olaraq yenilənir.',
-   list:['Qaimə nömrəsi, tarix, təchizatçı seçimi ilə tam qeyd','Hər sətir üçün: mal adı, miqdar, alış qiyməti, satış qiyməti','Stok avtomatik yenilənir — əl ilə bir şey etmək lazım deyil','Tarixçəni tarixə, təchizatçıya, mala görə filtrləyin','Barkod oxuyucu ilə dəstək — malı saniyədə tapın','Qaiməni çap et, CSV-yə ixrac et','Yanlış qaiməni asanlıqla silmək mümkündür']},
-  {ttl:'Satış və Kassa',sub:'Sürətli satış · Ödəniş növləri · Çek',
-   desc:'Kassir rejimində sürətli və rahat satış həyata keçirin. Kassa pəncərəsi Admin paneldən ayrıca açılır.',
-   list:['Nağd, nisyə, kart — 3 ödəniş növü','Kassa pəncərəsi ayrıca açılır — eyni anda 2 əməliyyat mümkündür','Barkod oxuyucu — malı saniyələr içində əlavə et','Müştəri seçin — nisyə satışda borc avtomatik artır','Endirim tətbiq et — faizlə və ya məbləğlə','Satış çeki çap et','Kassa hesabatı — gündəlik, aylıq dövriyyə']},
-  {ttl:'Müştəri İdarəetməsi',sub:'Borc · Tarixçə · Ödənişlər',
-   desc:'Hər müştərinin tam profilini bir yerdə idarə edin. Borclar, ödənişlər, alış tarixi — hamısı görünür.',
-   list:['Cari borc məbləği — nə qədər ödədi, nə qədər qaldı','Alış tarixçəsi — hər əməliyyatın detalları','Ödəniş qeydləri — tarix, məbləğ, qeyd','Borcuna görə müştəriləri sıralayın','Xüsusi qiymət qrupuna əlavə et','Müştəri məlumatlarını çap et, ixrac et','Silinmiş müştərinin tarixçəsi saxlanılır']},
-  {ttl:'Anbar və Stok',sub:'Mal qalığı · Hərəkət · Xəbərdarlıq',
-   desc:'Mallarınızın hər an cari vəziyyətini real vaxtda izləyin. Heç bir mal itib-batmaz.',
-   list:['Hər malın cari qalığı real vaxtda göstərilir','Giriş-çıxış hərəkət tarixçəsi — nə gəldi, nə getdi','Kritik stok xəbərdarlığı — həddin altına düşəndə bildiriş','Mal tarifləri siyahısı — alış, satış, marja faizi','Qrup və kateqoriya üzrə filtrləmə','Barkod üzrə axtarış','Stok hesabatını çap et, ixrac et']},
-  {ttl:'Qazanc Hesabatları',sub:'Mala · Müştəriyə · Satışa görə',
-   desc:'Biznesinizin real gəlirlilik mənzərəsini görün. Hansı mal qazandırır, hansı müştəri sərfəlidir.',
-   list:['Mala görə qazanc — hansı mal daha çox qazandırır','Müştəriyə görə qazanc — ən sərfəli müştərilər','Satışa görə qazanc — hər əməliyyatın xalis mənfəəti','Qazanc marjası faizi avtomatik hesablanır','Dövr seçimi: bu gün, bu ay, keçən ay, bu il','Medal sistemi — ən çox satan mallara xüsusi nişan','Hesabatı çap et, CSV-yə ixrac et']},
-  {ttl:'İadə və Əvəz',sub:'İadə · Əvəz satış · Düzgün hesabat',
-   desc:'Mal iadəsi və əvəz satışlarını düzgün idarə edin. Qazanc hesabatları heç vaxt təhrif olmaz.',
-   list:['Müştərinin geri qaytardığı malı sistem vasitəsilə qeyd et','Stok avtomatik artır, müştəri borcu azalır','Əvəz satışı — müştəri mal dəyişdirmək istədikdə','Bütün iadələr qazanc hesabatlarına düzgün əks olunur','Tarixçəni ayrıca filtrləmək mümkündür','Yanlış iadəni silmək mümkündür']},
-  {ttl:'Şirkət Bölməsi',sub:'Maliyyə · Kassir · Xərclər',
-   desc:'Şirkətin ümumi maliyyə vəziyyətini tək yerdə idarə edin. 7 ayrı tab ilə tam nəzarət.',
-   list:['Şirkət xərclərini kateqoriya üzrə qeyd et','Şirkət gəlirlərini izlə','Kassir hesabları — hər kassirin öz girişi və hesabatı','Daxili transfer qeydləri','Ümumi balans — gəlir, xərc, xalis qalıq','Şirkət daxilindəki alqı-satqı əməliyyatları','Maliyyə hesabatını çap et']},
-  {ttl:'Müştəri Tətbiqi',sub:'Android · Gmail giriş · Real vaxt',
-   desc:'Müştəriyə öz telefonundan hesabına baxmaq imkanı verin. Heç bir izahat lazım deyil.',
-   list:['Android tətbiqi — APK ilə asanlıqla quraşdırılır','Gmail hesabı ilə giriş — yalnız öz məlumatlarını görür','Cari borc məbləği anlıq göstərilir','Bütün alış tarixçəsi — tarix, məbləğ, ödəniş detalları','Stokdakı məhsullar və aktual qiymətlər','Bonus balansı (aktivdirsə)','Admin paneldəki dəyişikliklər dərhal müştəriyə əks olunur']},
-  {ttl:'Offline · Yerli Data',sub:'İnternetsiz · Güvənli · Avtoyedək',
-   desc:'Bütün məlumatlarınız tam sizin nəzarətinizdədir. İnternet kəsildikdə proqram işləməyə davam edir.',
-   list:['İnternet olmadan tamamilə işləyir','Bütün məlumatlar yalnız sizin kompüterinizdə saxlanılır','Heç bir bulud serverinə yüklənmir — tam məxfilik','Avtomatik fayl yedəkləməsi — hər dəfə proqram bağlananda','Yedəyin yerini özünüz seçə bilərsiniz','Məlumatları başqa kompüterə köçürmək asandır','SQLite — etibarlı, sürətli, kompakt verilənlər bazası']}
+const FD = [
+  {ttl:'Alış Qaimələri',sub:'Alış · Stok · Tarixçə',desc:'Təchizatçıdan alınan malları sistem vasitəsilə qeyd edin. Stok avtomatik olaraq yenilənir.',list:['Qaimə nömrəsi, tarix, təchizatçı seçimi','Barkod oxuyucu dəstəyi','Stok avtomatik yenilənir','Tarixə, mala görə filtrləyin','Çap et, CSV ixrac et']},
+  {ttl:'Satış və Kassa',sub:'Sürətli satış · Ödəniş növləri · Çek',desc:'Kassir rejimində sürətli satış. Kassa pəncərəsi Admin paneldən ayrıca açılır.',list:['Nağd, nisyə, kart — 3 ödəniş növü','Kassa pəncərəsi ayrıca açılır','Barkod oxuyucu — malı saniyədə əlavə et','Endirim — faizlə və ya məbləğlə','Satış çeki çap et']},
+  {ttl:'Müştəri İdarəetməsi',sub:'Borc · Tarixçə · Ödənişlər',desc:'Hər müştərinin tam profilini bir yerdə idarə edin.',list:['Cari borc məbləği','Alış tarixçəsi','Ödəniş qeydləri','Borcuna görə sıralayın','Silinmiş müştərinin tarixçəsi saxlanılır']},
+  {ttl:'Anbar və Stok',sub:'Mal qalığı · Hərəkət · Xəbərdarlıq',desc:'Mallarınızın hər an cari vəziyyətini real vaxtda izləyin.',list:['Cari qalıq real vaxtda','Giriş-çıxış hərəkət tarixçəsi','Kritik stok xəbərdarlığı','Qrup və kateqoriya üzrə filtr','Stok hesabatı çap et']},
+  {ttl:'Qazanc Hesabatları',sub:'Mala · Müştəriyə · Satışa görə',desc:'Hansı mal qazandırır, hansı müştəri sərfəlidir — tam görünüş.',list:['Mala görə qazanc','Müştəriyə görə qazanc','Qazanc marjası faizi','Dövr seçimi: bu gün, bu ay, bu il','Çap et, CSV ixrac et']},
+  {ttl:'İadə və Əvəz',sub:'İadə · Əvəz satış · Düzgün hesabat',desc:'Mal iadəsi və əvəz satışlarını düzgün idarə edin.',list:['Müştəri iadəsini qeyd et','Stok avtomatik artır','Əvəz satışı dəstəyi','Qazanc hesabatlarına düzgün əks olunur']},
+  {ttl:'Şirkət Bölməsi',sub:'Maliyyə · Kassir · Xərclər',desc:'Şirkətin ümumi maliyyə vəziyyətini tək yerdə idarə edin. 7 tab.',list:['Şirkət xərcləri kateqoriya üzrə','Kassir hesabları','Ümumi balans — gəlir, xərc, qalıq','Maliyyə hesabatı çap et']},
+  {ttl:'Müştəri Tətbiqi',sub:'Android · Gmail · Real vaxt',desc:'Müştəriyə öz telefonundan hesabına baxmaq imkanı verin.',list:['Android APK — asanlıqla quraşdırılır','Gmail ilə giriş','Cari borc anlıq','Alış tarixçəsi','Bonus balansı']},
+  {ttl:'Offline · Yerli Data',sub:'İnternetsiz · Güvənli · Avtoyedək',desc:'Bütün məlumatlarınız tam sizin nəzarətinizdədir.',list:['İnternet olmadan işləyir','Məlumatlar yalnız sizin kompüterinizdə','Avtomatik fayl yedəkləməsi','SQLite — etibarlı, sürətli']},
 ];
 
-// Render feature cards
-const fg=document.getElementById('fg');
-FD.forEach((f,i)=>{
-  fg.innerHTML+=`<div class="fc" onclick="openF(${i})"><div class="fc-arr">›</div><div class="fi">${IC[i]}</div><div class="fn">${f.ttl}</div><div class="ft">${f.sub}</div></div>`;
+const fg = document.getElementById('fg');
+FD.forEach((f,i) => {
+  fg.innerHTML += `<div class="fc" onclick="openF(${i})"><div class="fc-arr">›</div><div class="fi">${IC[i]}</div><div class="fn">${f.ttl}</div><div class="ft">${f.sub}</div></div>`;
 });
 
-function openF(i){
-  const f=FD[i];
-  document.getElementById('mIco').innerHTML=IC[i];
-  document.getElementById('mTtl').textContent=f.ttl;
-  document.getElementById('mSub').textContent=f.sub;
-  document.getElementById('mDesc').textContent=f.desc;
-  document.getElementById('mList').innerHTML=f.list.map(l=>`<li>${l}</li>`).join('');
+function openF(i) {
+  const f = FD[i];
+  document.getElementById('mIco').innerHTML = IC[i];
+  document.getElementById('mTtl').textContent = f.ttl;
+  document.getElementById('mSub').textContent = f.sub;
+  document.getElementById('mDesc').textContent = f.desc;
+  document.getElementById('mList').innerHTML = f.list.map(l => `<li>${l}</li>`).join('');
   document.getElementById('mo').classList.add('on');
-  document.body.style.overflow='hidden';
+  document.body.style.overflow = 'hidden';
 }
-function closeF(){
+function closeF() {
   document.getElementById('mo').classList.remove('on');
-  document.body.style.overflow='';
+  document.body.style.overflow = '';
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeF();closeRP();}});
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeF(); });
 
-fetch('/version-pro.json').then(r=>r.json()).then(d=>{
+// Load version
+fetch('/version-pro.json').then(r=>r.json()).then(d => {
   const v = d.version || '';
   const url = d.download || '#';
   const btn = document.getElementById('proDownBtn');
   const ver = document.getElementById('proVerTxt');
-  const hero = document.getElementById('heroVerBtn');
   if(btn) btn.href = url;
   if(ver) ver.textContent = 'v' + v + ' · Windows 10 / 11 · 64-bit';
-  if(hero) hero.innerHTML = hero.innerHTML.replace('Yüklə', 'Yüklə — v' + v);
 }).catch(()=>{});
+
+// Desktop/mobile helpers
+const isMobile = window.innerWidth <= 700;
+document.querySelectorAll('.desktop-only').forEach(el => { if(isMobile) el.style.display='none'; });
+document.querySelectorAll('.mobile-only').forEach(el => { if(!isMobile) el.style.display='none'; });
 </script>
 </body>
 </html>
